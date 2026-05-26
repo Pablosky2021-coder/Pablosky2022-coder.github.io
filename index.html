@@ -4,224 +4,407 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>La Tierra en Acción</title>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
     <style>
-        /* Estilos generales (CSS) */
+        /* Paleta de colores y variables */
+        :root {
+            --primario: #1a252c;
+            --secundario: #e74c3c;
+            --acento: #3498db;
+            --fondo: #f0f4f8;
+            --texto: #333;
+            --blanco: #ffffff;
+        }
+
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-family: 'Nunito', sans-serif;
             line-height: 1.6;
             margin: 0;
             padding: 0;
-            color: #333;
-            background-color: #f9f9f9;
+            color: var(--texto);
+            background-color: var(--fondo);
         }
+
+        /* Encabezado */
         header {
-            background-color: #2c3e50;
-            color: #fff;
-            padding: 2rem 0;
+            background: linear-gradient(135deg, var(--primario) 0%, #2c3e50 100%);
+            color: var(--blanco);
+            padding: 3rem 1rem;
             text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
         }
+
         header h1 {
             margin: 0;
-            font-size: 2.5rem;
+            font-size: 3rem;
+            font-weight: 900;
+            letter-spacing: 1px;
         }
+
+        header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        /* Navegación */
         nav {
-            background-color: #34495e;
+            background-color: var(--blanco);
             display: flex;
             justify-content: center;
             padding: 1rem;
             flex-wrap: wrap;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
         }
+
         nav a {
-            color: #fff;
+            color: var(--primario);
+            font-weight: 700;
             text-decoration: none;
-            padding: 0.5rem 1rem;
-            margin: 0.2rem;
-            border-radius: 4px;
-            transition: background 0.3s;
+            padding: 0.6rem 1.2rem;
+            margin: 0.3rem;
+            border-radius: 20px;
+            transition: all 0.3s ease;
             cursor: pointer;
+            border: 2px solid transparent;
         }
+
         nav a:hover, nav a.active {
-            background-color: #e74c3c;
+            background-color: var(--secundario);
+            color: var(--blanco);
+            transform: scale(1.05);
         }
+
+        /* Contenedor principal */
         main {
             padding: 2rem;
-            max-width: 900px;
+            max-width: 1000px;
             margin: auto;
-            background: #fff;
-            box-shadow: 0 0 10px rgba(0,0,0,0.1);
             min-height: 60vh;
         }
+
         section {
             display: none;
+            animation: fadeIn 0.5s ease-in-out;
         }
+
         section.active {
             display: block;
         }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Estilos de tarjetas para hacerlo ameno */
+        .card {
+            background: var(--blanco);
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
         h2 {
-            color: #2c3e50;
-            border-bottom: 2px solid #e74c3c;
+            color: var(--primario);
+            font-size: 2.2rem;
+            border-bottom: 3px solid var(--secundario);
             padding-bottom: 0.5rem;
+            display: inline-block;
         }
+
         h3 {
-            color: #e74c3c;
+            color: var(--acento);
+            font-size: 1.5rem;
         }
-        ul {
-            padding-left: 20px;
+
+        /* Imágenes */
+        .img-fluid {
+            width: 100%;
+            height: auto;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            margin: 1rem 0;
         }
-        .quiz-container {
-            background: #ecf0f1;
+
+        .img-caption {
+            text-align: center;
+            font-size: 0.9rem;
+            color: #7f8c8d;
+            font-style: italic;
+            margin-top: -0.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        ul { padding-left: 20px; }
+        li { margin-bottom: 0.5rem; }
+
+        /* Estilos del Quiz */
+        .quiz-question {
+            background: #fdfefe;
+            border-left: 5px solid var(--acento);
             padding: 1.5rem;
-            border-radius: 8px;
-            margin-top: 1rem;
+            border-radius: 0 8px 8px 0;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
         }
+
+        .quiz-question p {
+            font-weight: 700;
+            font-size: 1.1rem;
+            margin-top: 0;
+        }
+
         .btn {
-            background: #27ae60;
+            background: var(--acento);
             color: white;
             border: none;
-            padding: 0.7rem 1.5rem;
+            padding: 1rem 2rem;
             cursor: pointer;
-            border-radius: 4px;
-            font-size: 1rem;
-            margin-top: 1rem;
-        }
-        .btn:hover {
-            background: #2ecc71;
-        }
-        #quiz-result {
-            margin-top: 1rem;
+            border-radius: 30px;
+            font-size: 1.1rem;
             font-weight: bold;
+            display: block;
+            margin: 2rem auto;
+            transition: background 0.3s, transform 0.2s;
+            box-shadow: 0 4px 10px rgba(52, 152, 219, 0.3);
+        }
+
+        .btn:hover {
+            background: #2980b9;
+            transform: scale(1.05);
+        }
+
+        #quiz-result {
+            text-align: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            padding: 1rem;
+            border-radius: 8px;
+        }
+        
+        .dato-curioso {
+            background-color: #fff3cd;
+            border-left: 5px solid #ffc107;
+            padding: 1rem;
+            border-radius: 5px;
+            margin: 1rem 0;
         }
     </style>
 </head>
 <body>
 
     <header>
-        <h1>Proyecto: La Tierra en Acción</h1>
-        <p>Explorando la dinámica interna de nuestro planeta a través de sismos y volcanes</p>
+        <h1>🌍 La Tierra en Acción</h1>
+        <p>Explorando la fuerza indomable de nuestro planeta: sismos y volcanes</p>
     </header>
 
     <nav>
-        <a onclick="showSection('inicio')" id="link-inicio" class="active">Inicio</a>
-        <a onclick="showSection('informacion')" id="link-informacion">Información</a>
-        <a onclick="showSection('ejercicios')" id="link-ejercicios">Ejercicios Interactivos</a>
-        <a onclick="showSection('testimonios')" id="link-testimonios">Testimonios y Registros</a>
+        <a onclick="showSection('inicio')" id="link-inicio" class="active">🏠 Inicio</a>
+        <a onclick="showSection('informacion')" id="link-informacion">📚 Información</a>
+        <a onclick="showSection('ejercicios')" id="link-ejercicios">🎮 Ejercicios</a>
+        <a onclick="showSection('testimonios')" id="link-testimonios">📸 Registros y Testimonios</a>
     </nav>
 
     <main>
         <section id="inicio" class="active">
-            <h2>Bienvenidos a "La Tierra en Acción"</h2>
-            <p>La Tierra es un planeta dinámico, y su energía interna se manifiesta constantemente en la superficie. En esta web exploraremos las causas y consecuencias de dos eventos geológicos extremos:</p>
-            <ul>
-                <li>El gran <strong>Terremoto de Rusia en 2025</strong>.</li>
-                <li>La histórica y destructiva <strong>erupción del Monte Pelée en 1902</strong>.</li>
-            </ul>
-            <p>A través de estos casos, analizaremos la tectónica de placas, los tipos de límites convergentes y la importancia de la prevención y los sistemas de alerta.</p>
+            <div class="card">
+                <h2>Bienvenidos a "La Tierra en Acción"</h2>
+                <p>Nuestro planeta no es una roca estática flotando en el espacio; es un sistema vivo y dinámico. Bajo nuestros pies, inmensas placas tectónicas chocan, se separan y se rozan, liberando energías que moldean continentes y, en ocasiones, alteran la historia de la humanidad.</p>
+                <p>En este recorrido interactivo analizaremos dos eventos geológicos extremos que nos muestran el poder de la dinámica interna de la Tierra:</p>
+                
+                <div class="grid-2">
+                    <div style="background: var(--fondo); padding: 1.5rem; border-radius: 10px;">
+                        <h3>💥 El Terremoto de Kamchatka (Rusia)</h3>
+                        <p>Un megaterremoto de magnitud 8.8 en una de las zonas de subducción más violentas del planeta.</p>
+                    </div>
+                    <div style="background: var(--fondo); padding: 1.5rem; border-radius: 10px;">
+                        <h3>🌋 El Monte Pelée (Martinica, 1902)</h3>
+                        <p>Una de las erupciones más devastadoras del siglo XX, que borró del mapa a una ciudad entera en cuestión de segundos.</p>
+                    </div>
+                </div>
+            </div>
         </section>
 
         <section id="informacion">
-            <h2>Información Geológica</h2>
+            <div class="card">
+                <h2>🌊 Terremoto de Rusia (Península de Kamchatka)</h2>
+                <img src="Locator-map-Kamchatka.webp" alt="Mapa de Kamchatka" class="img-fluid">
+                <p class="img-caption">Ubicación de la Península de Kamchatka en el extremo oriental de Rusia.</p>
+                
+                <h3>El Contexto Geológico</h3>
+                <p>El terremoto ocurrió frente a la costa oriental de la península de Kamchatka. Esta zona es un punto crítico porque forma parte del famoso <strong>Cinturón de Fuego del Pacífico</strong>, una herradura de 40.000 km que concentra el 75% de los volcanes activos del mundo y donde ocurren el 90% de los terremotos.</p>
+                <p>Aquí convergen la placa Pacífica y la placa de Ojotsk. Al ser más antigua y pesada, la placa del Pacífico se subduce (se hunde) bajo la península de Kamchatka.</p>
+                
+                <div class="dato-curioso">
+                    <strong>💡 Dato Curioso:</strong> La presión acumulada en estas zonas de subducción (megafallas) puede tardar cientos de años en liberarse, creando lo que los sismólogos llaman "lagunas sísmicas" que tarde o temprano estallan.
+                </div>
 
-            <h3>Terremoto de Rusia 2025</h3>
-            <p>El terremoto ocurrió frente a la costa oriental de la península de Kamchatka, en una zona donde convergen la placa pacífica y la placa de Ojotsk[cite: 7]. Al ser más antigua y, por tanto, más densa, la placa del Pacífico se subduce (se hunde) bajo la península de Kamchatka[cite: 9].</p>
-            <ul>
-                <li>El epicentro se ubicó aproximadamente 136 km al este-sureste de Petropávlovsk-Kamchatski, mientras que el hipocentro se localizó a una profundidad de 19,3 km[cite: 25].</li>
-                <li>La magnitud fue elevada a 8,8 Mw, registrándose como el sexto terremoto más fuerte del que se tiene información en la historia de la humanidad[cite: 16].</li>
-                <li>Las olas del tsunami alcanzaron entre 10 y 15 metros de altura en algunos tramos de la costa de Kamchatka[cite: 34].</li>
-                <li>A pesar de su magnitud, los daños fueron relativamente menores y no hubo víctimas mortales[cite: 28].</li>
-                <li>Las alertas funcionaron adecuadamente en este caso[cite: 51].</li>
-                <li>El sistema de alertas mejoró mucho después del sismo de 2004 en Indonesia[cite: 51].</li>
-            </ul>
+                <h3>Datos del Evento</h3>
+                <ul>
+                    <li><strong>Magnitud:</strong> Inicialmente estimada en 7.8, se elevó a <strong>8.8 Mw</strong>.</li>
+                    <li><strong>Epicentro e Hipocentro:</strong> 136 km al este-sureste de Petropávlovsk-Kamchatski, a 19,3 km de profundidad.</li>
+                    <li><strong>Tsunami:</strong> Generó olas de entre 10 y 15 metros en la costa de Kamchatka.</li>
+                </ul>
+            </div>
 
-            <hr>
+            <div class="card">
+                <h2>🔥 Erupción del Monte Pelée (Martinica, 1902)</h2>
+                <img src="Monte pelee.webp" alt="Monte Pelée en la actualidad" class="img-fluid">
+                <p class="img-caption">El Monte Pelée hoy en día, vigilando la bahía caribeña.</p>
 
-            <h3>Erupción del Monte Pelée</h3>
-            <p>El Monte Pelée forma parte del arco volcánico de las Antillas Menores, una región de actividad sísmica y volcánica intensa debido a la subducción de la placa Atlántica bajo la placa del Caribe[cite: 64].</p>
-            <ul>
-                <li>El Monte Pelée es un estratovolcán activo, cuyo cono está formado de capas de cenizas volcánicas y lava solidificada[cite: 73].</li>
-                <li>La erupción de 1902 fue de tipo peleano, caracterizada por la liberación repentina de grandes cantidades de gases y magma a través de explosiones violentas[cite: 76].</li>
-                <li>Una nube ardiente alcanzó Saint-Pierre a más de 400 km/h, con una temperatura superior a los 500°C[cite: 78].</li>
-                <li>En la erupción de 1902 murieron 30.121 personas, arrasando completamente Saint-Pierre[cite: 84].</li>
-                <li>Las autoridades coloniales francesas retrasaron la evacuación para no interferir con unas elecciones[cite: 95].</li>
-                <li>La montaña Pelée es hoy uno de los volcanes mejor conocidos del mundo y también uno de los más vigilados[cite: 103].</li>
-            </ul>
-        </section>
+                <h3>El Contexto Geológico</h3>
+                <p>El Monte Pelée es un estratovolcán activo situado en las Antillas Menores. Su actividad se debe a una zona de subducción convergente donde la densa placa Atlántica se hunde bajo la placa del Caribe. El magma que se forma aquí es andesítico: <strong>muy viscoso y lleno de gases atrapados</strong>. Como si agitaras una botella de champán y la taparas con fuerza, la explosión es inevitable.</p>
 
-        <section id="ejercicios">
-            <h2>Ejercicios Interactivos</h2>
-            <p>Pon a prueba tus conocimientos sobre la dinámica de la Tierra basándote en la información leída.</p>
-            
-            <div class="quiz-container">
-                <form id="quiz-form">
-                    <p><strong>1. ¿Qué tipo de movimiento se produce entre la placa del Pacífico y la de Ojotsk?</strong></p>
-                    <label><input type="radio" name="q1" value="divergente"> Divergente, se separan.</label><br>
-                    <label><input type="radio" name="q1" value="convergente"> Convergente, la placa del Pacífico se subduce[cite: 9].</label><br>
-                    <label><input type="radio" name="q1" value="transformante"> Falla transformante, se deslizan.</label><br>
+                <div class="dato-curioso">
+                    <strong>💡 Las señales ignoradas (Nuevo dato):</strong> Semanas antes del 8 de mayo de 1902, el volcán ya escupía cenizas. Las aguas de los ríos hirvieron y una lluvia constante de azufre hizo que miles de víboras venenosas (fer-de-lance) y ciempiés gigantes huyeran de la montaña hacia la ciudad de Saint-Pierre, matando a decenas de personas y animales antes de la erupción.
+                </div>
 
-                    <p><strong>2. ¿Qué temperatura superó la nube ardiente en Saint-Pierre?</strong></p>
-                    <label><input type="radio" name="q2" value="100"> 100°C.</label><br>
-                    <label><input type="radio" name="q2" value="300"> 300°C.</label><br>
-                    <label><input type="radio" name="q2" value="500"> 500°C[cite: 78].</label><br>
-
-                    <button type="button" class="btn" onclick="checkAnswers()">Comprobar Respuestas</button>
-                </form>
-                <div id="quiz-result"></div>
+                <h3>El Día del Desastre</h3>
+                <ul>
+                    <li><strong>Tipo de erupción:</strong> Explosiva, tan única que inauguró un nuevo término científico: la <em>erupción peleana</em>.</li>
+                    <li><strong>El arma letal:</strong> Una "nube ardiente" (flujo piroclástico) arrasó Saint-Pierre a <strong>400 km/h</strong> y más de <strong>500°C</strong> de temperatura.</li>
+                    <li><strong>Balance:</strong> Más de 30.000 muertos. La ciudad, conocida como "La París de las Antillas", quedó reducida a cenizas en menos de un minuto.</li>
+                </ul>
             </div>
         </section>
 
         <section id="testimonios">
-            <h2>Registros y Testimonios Históricos</h2>
-            <p>Las cifras y los reportes de daños nos permiten dimensionar el impacto humano de estos fenómenos geológicos.</p>
-            
-            <h3>La tragedia de Saint-Pierre (Monte Pelée)</h3>
-            <ul>
-                <li>Tras el impacto de la nube ardiente, ningún edificio quedó en pie[cite: 85].</li>
-                <li>Solo hubo dos supervivientes en tierra: un zapatero que estaba en un sótano y un obrero llamado Louis-Auguste Cyparis, que se encontraba preso en una celda subterránea cubierta por ceniza, lo que lo salvó del calor[cite: 87].</li>
-            </ul>
+            <div class="card">
+                <h2>📸 El Impacto en Imágenes y Registros</h2>
+                
+                <h3>El milagro de Cyparis (Monte Pelée)</h3>
+                <img src="mount-pelee-eruption-min.jpeg" alt="Erupción del Monte Pelée en 1902" class="img-fluid">
+                <p class="img-caption">Impresionante fotografía de la época mostrando la inmensa columna piroclástica de la erupción.</p>
+                <p>Tras la monstruosa nube ardiente que carbonizó todo en 58 km², solo dos personas sobrevivieron en tierra firme en Saint-Pierre. El más famoso fue <strong>Louis-Auguste Cyparis</strong>, un obrero de 27 años.</p>
+                <p><strong>¿Cómo se salvó?</strong> Había estado involucrado en una pelea de bar y fue encerrado en una celda subterránea de aislamiento, con paredes de piedra muy gruesas y una sola rendija. La ceniza ardiente entró por la rendija causándole graves quemaduras, pero sobrevivió. <em>Curiosidad adicional:</em> Después de ser rescatado 4 días después, fue indultado de sus delitos y contratado por el famoso circo estadounidense Barnum & Bailey, donde hizo gira mundial mostrando sus cicatrices bajo el apodo de "El único sobreviviente de Saint-Pierre".</p>
 
-            <h3>Impacto en Kamchatka (Terremoto 2025)</h3>
-            <ul>
-                <li>Se registraron al menos cuatro heridos en Kamchatka, ninguno de gravedad[cite: 29].</li>
-                <li>El aeropuerto de Yélizovo sufrió graves daños, con el techo de su terminal derrumbándose e hiriendo a una mujer[cite: 30].</li>
-                <li>La base de submarinos nucleares de Rybachiy fue dañada por el tsunami[cite: 33].</li>
-            </ul>
+                <hr style="margin: 2rem 0; border: 1px solid #eee;">
+
+                <h3>El Tsunami de Kamchatka</h3>
+                <img src="terremoto.jpeg" alt="Daños del tsunami en Kamchatka" class="img-fluid">
+                <p class="img-caption">Inundaciones severas en las instalaciones portuarias y bases navales.</p>
+                <p>Pese a la magnitud 8.8 (capaz de destruir ciudades enteras), la historia en Rusia fue muy diferente a la de Martinica gracias a tres factores clave: prevención, tecnología y densidad de población.</p>
+                <ul>
+                    <li><strong>Daños estructurales:</strong> El aeropuerto de Yélizovo sufrió derrumbes en el techo y 55 hogares resultaron dañados de un total de 900 inspeccionados.</li>
+                    <li><strong>El mar invade la tierra:</strong> La base de submarinos nucleares de Rybachiy sufrió el impacto directo del tsunami, y el puerto pesquero de Severo-Kurilsk se inundó completamente.</li>
+                    <li><strong>El triunfo de la ciencia:</strong> A diferencia de 1902, no hubo víctimas mortales masivas. Los códigos de construcción antisísmica, mejorados tras el desastre de Fukushima en 2011, y los sistemas de Alerta Temprana de Tsunami (PTWC) funcionaron a la perfección.</li>
+                </ul>
+            </div>
         </section>
+
+        <section id="ejercicios">
+            <div class="card">
+                <h2>🧠 Pon a prueba tus conocimientos</h2>
+                <p>¿Has prestado atención a la lectura? Demuéstralo respondiendo a este cuestionario.</p>
+                
+                <form id="quiz-form">
+                    
+                    <div class="quiz-question">
+                        <p>1. ¿En qué famoso "cinturón" geológico se encuentra la península de Kamchatka?</p>
+                        <label><input type="radio" name="q1" value="a"> El Cinturón de Asteroides</label><br>
+                        <label><input type="radio" name="q1" value="b"> El Cinturón de Fuego del Pacífico</label><br>
+                        <label><input type="radio" name="q1" value="c"> La Dorsal Mesoatlántica</label>
+                    </div>
+
+                    <div class="quiz-question">
+                        <p>2. ¿Qué placas tectónicas chocan en la zona del Monte Pelée?</p>
+                        <label><input type="radio" name="q2" value="a"> La placa del Pacífico y la Norteamericana</label><br>
+                        <label><input type="radio" name="q2" value="b"> La placa Atlántica y la del Caribe</label><br>
+                        <label><input type="radio" name="q2" value="c"> La placa Euroasiática y la Africana</label>
+                    </div>
+
+                    <div class="quiz-question">
+                        <p>3. ¿Qué fenómeno natural invadió la ciudad de Saint-Pierre semanas antes de la erupción de 1902?</p>
+                        <label><input type="radio" name="q3" value="a"> Un fuerte tsunami que destruyó el puerto</label><br>
+                        <label><input type="radio" name="q3" value="b"> Miles de víboras venenosas y ciempiés huyendo de la montaña</label><br>
+                        <label><input type="radio" name="q3" value="c"> Una tormenta de nieve</label>
+                    </div>
+
+                    <div class="quiz-question">
+                        <p>4. ¿Qué es una "nube ardiente" (flujo piroclástico)?</p>
+                        <label><input type="radio" name="q4" value="a"> Lava líquida fluyendo lentamente a 10 km/h</label><br>
+                        <label><input type="radio" name="q4" value="b"> Una tormenta eléctrica generada por el volcán</label><br>
+                        <label><input type="radio" name="q4" value="c"> Una mezcla sobrecalentada de gas, ceniza y roca que baja a gran velocidad (más de 400 km/h)</label>
+                    </div>
+
+                    <div class="quiz-question">
+                        <p>5. A pesar de la brutal magnitud del terremoto de Kamchatka (8.8), no hubo miles de muertos. ¿Cuál fue el motivo principal?</p>
+                        <label><input type="radio" name="q5" value="a"> Sistemas de alerta eficientes y baja densidad de población</label><br>
+                        <label><input type="radio" name="q5" value="b"> La ciudad estaba rodeada por un muro impenetrable</label><br>
+                        <label><input type="radio" name="q5" value="c"> El terremoto ocurrió en otra estación del año</label>
+                    </div>
+
+                    <button type="button" class="btn" onclick="checkAnswers()">Corregir Examen</button>
+                </form>
+
+                <div id="quiz-result"></div>
+            </div>
+        </section>
+
     </main>
 
     <script>
         function showSection(sectionId) {
-            // Ocultar todas las secciones
             document.querySelectorAll('main > section').forEach(function(sec) {
                 sec.classList.remove('active');
             });
-            // Quitar clase active de todos los links
             document.querySelectorAll('nav a').forEach(function(link) {
                 link.classList.remove('active');
             });
             
-            // Mostrar la sección seleccionada
             document.getElementById(sectionId).classList.add('active');
             document.getElementById('link-' + sectionId).classList.add('active');
+            window.scrollTo(0,0);
         }
 
         function checkAnswers() {
             let score = 0;
-            let resultText = "";
-            let q1 = document.querySelector('input[name="q1"]:checked');
-            let q2 = document.querySelector('input[name="q2"]:checked');
+            const answers = {
+                q1: 'b',
+                q2: 'b',
+                q3: 'b',
+                q4: 'c',
+                q5: 'a'
+            };
 
-            if (q1 && q1.value === "convergente") score++;
-            if (q2 && q2.value === "500") score++;
-
-            if (score === 2) {
-                resultText = "¡Excelente! Has respondido correctamente ambas preguntas.";
-            } else if (score === 1) {
-                resultText = "Bien hecho, pero puedes mejorar. Acertaste 1 de 2.";
-            } else {
-                resultText = "No has acertado. ¡Revisa la sección de información e inténtalo de nuevo!";
+            for(let key in answers) {
+                let selected = document.querySelector(`input[name="${key}"]:checked`);
+                if(selected && selected.value === answers[key]) {
+                    score++;
+                }
             }
 
-            document.getElementById("quiz-result").innerText = resultText;
-            document.getElementById("quiz-result").style.color = score === 2 ? "#27ae60" : "#e74c3c";
+            let resultDiv = document.getElementById("quiz-result");
+            let mensaje = "";
+
+            if (score === 5) {
+                mensaje = "🏆 ¡Puntuación Perfecta! Eres un experto geólogo (5/5).";
+                resultDiv.style.color = "#27ae60";
+            } else if (score >= 3) {
+                mensaje = `👍 ¡Muy bien! Has acertado ${score} de 5.`;
+                resultDiv.style.color = "#f39c12";
+            } else {
+                mensaje = `📚 Has acertado ${score} de 5. ¡Vuelve a leer la información e inténtalo de nuevo!`;
+                resultDiv.style.color = "#e74c3c";
+            }
+
+            resultDiv.innerHTML = mensaje;
+            resultDiv.scrollIntoView({ behavior: 'smooth' });
         }
     </script>
 </body>
