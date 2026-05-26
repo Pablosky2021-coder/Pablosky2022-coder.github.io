@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La Tierra en Acción</title>
+    <style>
+        /* Estilos generales (CSS) */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            color: #333;
+            background-color: #f9f9f9;
+        }
+        header {
+            background-color: #2c3e50;
+            color: #fff;
+            padding: 2rem 0;
+            text-align: center;
+        }
+        header h1 {
+            margin: 0;
+            font-size: 2.5rem;
+        }
+        nav {
+            background-color: #34495e;
+            display: flex;
+            justify-content: center;
+            padding: 1rem;
+            flex-wrap: wrap;
+        }
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            margin: 0.2rem;
+            border-radius: 4px;
+            transition: background 0.3s;
+            cursor: pointer;
+        }
+        nav a:hover, nav a.active {
+            background-color: #e74c3c;
+        }
+        main {
+            padding: 2rem;
+            max-width: 900px;
+            margin: auto;
+            background: #fff;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            min-height: 60vh;
+        }
+        section {
+            display: none;
+        }
+        section.active {
+            display: block;
+        }
+        h2 {
+            color: #2c3e50;
+            border-bottom: 2px solid #e74c3c;
+            padding-bottom: 0.5rem;
+        }
+        h3 {
+            color: #e74c3c;
+        }
+        ul {
+            padding-left: 20px;
+        }
+        .quiz-container {
+            background: #ecf0f1;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-top: 1rem;
+        }
+        .btn {
+            background: #27ae60;
+            color: white;
+            border: none;
+            padding: 0.7rem 1.5rem;
+            cursor: pointer;
+            border-radius: 4px;
+            font-size: 1rem;
+            margin-top: 1rem;
+        }
+        .btn:hover {
+            background: #2ecc71;
+        }
+        #quiz-result {
+            margin-top: 1rem;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Proyecto: La Tierra en Acción</h1>
+        <p>Explorando la dinámica interna de nuestro planeta a través de sismos y volcanes</p>
+    </header>
+
+    <nav>
+        <a onclick="showSection('inicio')" id="link-inicio" class="active">Inicio</a>
+        <a onclick="showSection('informacion')" id="link-informacion">Información</a>
+        <a onclick="showSection('ejercicios')" id="link-ejercicios">Ejercicios Interactivos</a>
+        <a onclick="showSection('testimonios')" id="link-testimonios">Testimonios y Registros</a>
+    </nav>
+
+    <main>
+        <section id="inicio" class="active">
+            <h2>Bienvenidos a "La Tierra en Acción"</h2>
+            <p>La Tierra es un planeta dinámico, y su energía interna se manifiesta constantemente en la superficie. En esta web exploraremos las causas y consecuencias de dos eventos geológicos extremos:</p>
+            <ul>
+                <li>El gran <strong>Terremoto de Rusia en 2025</strong>.</li>
+                <li>La histórica y destructiva <strong>erupción del Monte Pelée en 1902</strong>.</li>
+            </ul>
+            <p>A través de estos casos, analizaremos la tectónica de placas, los tipos de límites convergentes y la importancia de la prevención y los sistemas de alerta.</p>
+        </section>
+
+        <section id="informacion">
+            <h2>Información Geológica</h2>
+
+            <h3>Terremoto de Rusia 2025</h3>
+            <p>El terremoto ocurrió frente a la costa oriental de la península de Kamchatka, en una zona donde convergen la placa pacífica y la placa de Ojotsk[cite: 7]. Al ser más antigua y, por tanto, más densa, la placa del Pacífico se subduce (se hunde) bajo la península de Kamchatka[cite: 9].</p>
+            <ul>
+                <li>El epicentro se ubicó aproximadamente 136 km al este-sureste de Petropávlovsk-Kamchatski, mientras que el hipocentro se localizó a una profundidad de 19,3 km[cite: 25].</li>
+                <li>La magnitud fue elevada a 8,8 Mw, registrándose como el sexto terremoto más fuerte del que se tiene información en la historia de la humanidad[cite: 16].</li>
+                <li>Las olas del tsunami alcanzaron entre 10 y 15 metros de altura en algunos tramos de la costa de Kamchatka[cite: 34].</li>
+                <li>A pesar de su magnitud, los daños fueron relativamente menores y no hubo víctimas mortales[cite: 28].</li>
+                <li>Las alertas funcionaron adecuadamente en este caso[cite: 51].</li>
+                <li>El sistema de alertas mejoró mucho después del sismo de 2004 en Indonesia[cite: 51].</li>
+            </ul>
+
+            <hr>
+
+            <h3>Erupción del Monte Pelée</h3>
+            <p>El Monte Pelée forma parte del arco volcánico de las Antillas Menores, una región de actividad sísmica y volcánica intensa debido a la subducción de la placa Atlántica bajo la placa del Caribe[cite: 64].</p>
+            <ul>
+                <li>El Monte Pelée es un estratovolcán activo, cuyo cono está formado de capas de cenizas volcánicas y lava solidificada[cite: 73].</li>
+                <li>La erupción de 1902 fue de tipo peleano, caracterizada por la liberación repentina de grandes cantidades de gases y magma a través de explosiones violentas[cite: 76].</li>
+                <li>Una nube ardiente alcanzó Saint-Pierre a más de 400 km/h, con una temperatura superior a los 500°C[cite: 78].</li>
+                <li>En la erupción de 1902 murieron 30.121 personas, arrasando completamente Saint-Pierre[cite: 84].</li>
+                <li>Las autoridades coloniales francesas retrasaron la evacuación para no interferir con unas elecciones[cite: 95].</li>
+                <li>La montaña Pelée es hoy uno de los volcanes mejor conocidos del mundo y también uno de los más vigilados[cite: 103].</li>
+            </ul>
+        </section>
+
+        <section id="ejercicios">
+            <h2>Ejercicios Interactivos</h2>
+            <p>Pon a prueba tus conocimientos sobre la dinámica de la Tierra basándote en la información leída.</p>
+            
+            <div class="quiz-container">
+                <form id="quiz-form">
+                    <p><strong>1. ¿Qué tipo de movimiento se produce entre la placa del Pacífico y la de Ojotsk?</strong></p>
+                    <label><input type="radio" name="q1" value="divergente"> Divergente, se separan.</label><br>
+                    <label><input type="radio" name="q1" value="convergente"> Convergente, la placa del Pacífico se subduce[cite: 9].</label><br>
+                    <label><input type="radio" name="q1" value="transformante"> Falla transformante, se deslizan.</label><br>
+
+                    <p><strong>2. ¿Qué temperatura superó la nube ardiente en Saint-Pierre?</strong></p>
+                    <label><input type="radio" name="q2" value="100"> 100°C.</label><br>
+                    <label><input type="radio" name="q2" value="300"> 300°C.</label><br>
+                    <label><input type="radio" name="q2" value="500"> 500°C[cite: 78].</label><br>
+
+                    <button type="button" class="btn" onclick="checkAnswers()">Comprobar Respuestas</button>
+                </form>
+                <div id="quiz-result"></div>
+            </div>
+        </section>
+
+        <section id="testimonios">
+            <h2>Registros y Testimonios Históricos</h2>
+            <p>Las cifras y los reportes de daños nos permiten dimensionar el impacto humano de estos fenómenos geológicos.</p>
+            
+            <h3>La tragedia de Saint-Pierre (Monte Pelée)</h3>
+            <ul>
+                <li>Tras el impacto de la nube ardiente, ningún edificio quedó en pie[cite: 85].</li>
+                <li>Solo hubo dos supervivientes en tierra: un zapatero que estaba en un sótano y un obrero llamado Louis-Auguste Cyparis, que se encontraba preso en una celda subterránea cubierta por ceniza, lo que lo salvó del calor[cite: 87].</li>
+            </ul>
+
+            <h3>Impacto en Kamchatka (Terremoto 2025)</h3>
+            <ul>
+                <li>Se registraron al menos cuatro heridos en Kamchatka, ninguno de gravedad[cite: 29].</li>
+                <li>El aeropuerto de Yélizovo sufrió graves daños, con el techo de su terminal derrumbándose e hiriendo a una mujer[cite: 30].</li>
+                <li>La base de submarinos nucleares de Rybachiy fue dañada por el tsunami[cite: 33].</li>
+            </ul>
+        </section>
+    </main>
+
+    <script>
+        function showSection(sectionId) {
+            // Ocultar todas las secciones
+            document.querySelectorAll('main > section').forEach(function(sec) {
+                sec.classList.remove('active');
+            });
+            // Quitar clase active de todos los links
+            document.querySelectorAll('nav a').forEach(function(link) {
+                link.classList.remove('active');
+            });
+            
+            // Mostrar la sección seleccionada
+            document.getElementById(sectionId).classList.add('active');
+            document.getElementById('link-' + sectionId).classList.add('active');
+        }
+
+        function checkAnswers() {
+            let score = 0;
+            let resultText = "";
+            let q1 = document.querySelector('input[name="q1"]:checked');
+            let q2 = document.querySelector('input[name="q2"]:checked');
+
+            if (q1 && q1.value === "convergente") score++;
+            if (q2 && q2.value === "500") score++;
+
+            if (score === 2) {
+                resultText = "¡Excelente! Has respondido correctamente ambas preguntas.";
+            } else if (score === 1) {
+                resultText = "Bien hecho, pero puedes mejorar. Acertaste 1 de 2.";
+            } else {
+                resultText = "No has acertado. ¡Revisa la sección de información e inténtalo de nuevo!";
+            }
+
+            document.getElementById("quiz-result").innerText = resultText;
+            document.getElementById("quiz-result").style.color = score === 2 ? "#27ae60" : "#e74c3c";
+        }
+    </script>
+</body>
+</html>
